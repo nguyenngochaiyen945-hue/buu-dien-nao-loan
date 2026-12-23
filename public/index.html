@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bưu Điện Náo Loạn – Giao hàng siêu tốc</title>
+<meta name="description" content="Trò chơi ôn tập 5–7 phút cho cả lớp: mỗi học sinh một bàn phân loại, đọc nhãn kiện hàng, kéo thả vào đúng cổng – phân loại khái niệm, đúng/sai, ghép cặp, sắp xếp quy trình, điền khuyết, trắc nghiệm.">
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/mm.css">
+<link rel="stylesheet" href="/css/post.css">
+<style>
+  .hero-bg { position: fixed; inset: 0; z-index: 0; background: #fde68a; }
+  .hero-bg canvas { width: 100%; height: 100%; display: block; }
+  .landing { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 20px 16px 40px; gap: 18px; position: relative; z-index: 2; }
+  .landing .post-logo { margin-bottom: auto; margin-top: 2vh; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); gap: 16px; }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+  .cards .panel { text-align: center; }
+  .join-line { display: flex; gap: 8px; }
+  .join-line input { text-align: center; font: 800 1.6rem var(--title); letter-spacing: 6px; }
+</style>
+</head>
+<body class="post">
+<div class="hero-bg" id="bg"></div>
+<div class="landing">
+  <div class="post-logo"><span class="l1">BƯU ĐIỆN</span><span class="l2">NÁO LOẠN</span><span class="l3">Giao hàng siêu tốc</span></div>
+  <div class="cards">
+    <div class="panel post-panel stack"><h2>Học sinh</h2><p class="muted">Nhập mã phòng 6 chữ số do thầy cô cung cấp (hoặc quét mã QR) – không cần tài khoản.</p>
+      <form class="join-line" id="jf"><input class="input" id="jc" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Mã phòng"><button class="btn neon">Vào</button></form></div>
+    <div class="panel post-panel stack"><h2>Giáo viên</h2><p class="muted">Soạn kiện hàng và cổng phân loại, tạo phòng có mã QR, trình chiếu trung tâm giao hàng và xem báo cáo lớp.</p>
+      <a class="btn gold lg" href="/giao-vien">Đăng nhập / Đăng ký</a></div>
+  </div>
+</div>
+<script type="module">
+  document.getElementById('jf').onsubmit = (e) => { e.preventDefault(); const c = document.getElementById('jc').value.replace(/\D/g, ''); location.href = '/play' + (c ? '?code=' + c : ''); };
+  import('/js/depot.js').then(({ DepotStage }) => {
+    const el = document.getElementById('bg'); const cv = document.createElement('canvas'); el.appendChild(cv);
+    const v = new DepotStage(cv, { mode: 'host' }); v.setPhase('lobby'); window.__stage = v;
+    setTimeout(() => v.say('Xin chào! Tôi là Tem-Tem, robot điều phối. Hôm nay có rất nhiều kiện hàng cần giao đây!', 5000), 1200);
+  }).catch(e => console.warn(e));
+</script>
+</body>
+</html>
